@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sign in — StudyMate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+</head>
+
+<body>
+
+    <main class="auth-layout">
+
+        <!-- LEFT SIDE -->
+
+        <aside class="auth-promo">
+
+            <div class="promo-brand">
+                <div class="brand-icon">S</div>
+                <span>StudyMate</span>
+            </div>
+
+            <div class="promo-illustration"
+                 aria-hidden="true">
+
+                <div class="demo-card demo-card-back">
+                    Learn.
+                </div>
+
+                <div class="demo-card demo-card-front">
+
+                    <span class="demo-label">
+                        YOUR DAILY WORD
+                    </span>
+
+                    <strong>Confidence</strong>
+
+                    <span>/ˈkɒnfɪdəns/</span>
+
+                    <p>Впевненість</p>
+
+                </div>
+
+                <span class="decoration">✦</span>
+
+            </div>
+
+            <div class="promo-content">
+
+                <span class="promo-eyebrow">
+                    YOUR PERSONAL AI TUTOR
+                </span>
+
+                <h1>Your English.<br>Your pace.</h1>
+
+                <p>
+                    Build confidence, discover new words
+                    and improve your English with your
+                    personal AI learning companion.
+                </p>
+
+            </div>
+
+            <div class="promo-footer">
+                Powered by Gemini AI
+            </div>
+
+        </aside>
+
+
+        <!-- RIGHT SIDE -->
+
+        <section class="auth-main">
+
+            <div class="auth-container">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">S</div>
+                    <strong>StudyMate</strong>
+                </div>
+
+                <span class="auth-eyebrow">
+                    LET'S KEEP LEARNING
+                </span>
+
+                <h1>Welcome back!</h1>
+
+                <p class="auth-subtitle">
+                    Sign in to continue your learning journey.
+                </p>
+
+                {% if error %}
+                    <div class="auth-error" role="alert">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="POST"
+                      action="{{ url_for('auth.login') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token }}">
+
+                    <div class="auth-field">
+
+                        <label for="email">
+                            Email address
+                        </label>
+
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            maxlength="254"
+                            value="{{ request.form.get('email', '') }}"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="auth-field">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                maxlength="128"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-password="password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="auth-submit">
+
+                        Sign in
+
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+
+                    Don't have an account?
+
+                    <a href="{{ url_for('auth.register') }}">
+                        Sign up
+                    </a>
+
+                </p>
+
+            </div>
+
+            <footer class="auth-footer">
+                © StudyMate · Learn something new every day.
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='auth.js') }}">
+    </script>
+
+</body>
+</html>

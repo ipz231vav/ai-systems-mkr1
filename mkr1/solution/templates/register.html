@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create account — StudyMate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+</head>
+
+<body>
+
+    <main class="auth-layout">
+
+        <!-- LEFT SIDE -->
+
+        <aside class="auth-promo">
+
+            <div class="promo-brand">
+
+                <div class="brand-icon">S</div>
+
+                <span>StudyMate</span>
+
+            </div>
+
+            <div class="promo-illustration"
+                 aria-hidden="true">
+
+                <div class="demo-card demo-card-back">
+                    Grow.
+                </div>
+
+                <div class="demo-card demo-card-front">
+
+                    <span class="demo-label">
+                        YOUR DAILY WORD
+                    </span>
+
+                    <strong>Discover</strong>
+
+                    <span>/dɪˈskʌvə/</span>
+
+                    <p>Відкривати</p>
+
+                </div>
+
+                <span class="decoration">✦</span>
+
+            </div>
+
+            <div class="promo-content">
+
+                <span class="promo-eyebrow">
+                    START YOUR JOURNEY
+                </span>
+
+                <h1>Small steps.<br>Big progress.</h1>
+
+                <p>
+                    Create your personal learning space,
+                    build your vocabulary and make English
+                    a part of your everyday life.
+                </p>
+
+            </div>
+
+            <div class="promo-footer">
+                Powered by Gemini AI
+            </div>
+
+        </aside>
+
+
+        <!-- RIGHT SIDE -->
+
+        <section class="auth-main">
+
+            <div class="auth-container">
+
+                <div class="mobile-brand">
+
+                    <div class="brand-icon">S</div>
+
+                    <strong>StudyMate</strong>
+
+                </div>
+
+                <span class="auth-eyebrow">
+                    YOUR JOURNEY STARTS HERE
+                </span>
+
+                <h1>Create an account</h1>
+
+                <p class="auth-subtitle">
+                    Let's make learning English personal.
+                </p>
+
+                {% if error %}
+                    <div class="auth-error" role="alert">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="POST"
+                      action="{{ url_for('auth.register') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token }}">
+
+                    <div class="auth-field">
+
+                        <label for="name">
+                            Your name
+                        </label>
+
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="80"
+                            value="{{ request.form.get('name', '') }}"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="auth-field">
+
+                        <label for="email">
+                            Email address
+                        </label>
+
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            maxlength="254"
+                            value="{{ request.form.get('email', '') }}"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="auth-field">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                maxlength="128"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-password="password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <span class="field-hint">
+                            At least 8 characters.
+                        </span>
+
+                    </div>
+
+                    <div class="auth-field">
+
+                        <label for="confirm-password">
+                            Confirm password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input
+                                id="confirm-password"
+                                name="confirm_password"
+                                type="password"
+                                placeholder="Repeat your password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                maxlength="128"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-password="confirm-password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="auth-submit">
+
+                        Create account
+
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+
+                    Already have an account?
+
+                    <a href="{{ url_for('auth.login') }}">
+                        Sign in
+                    </a>
+
+                </p>
+
+            </div>
+
+            <footer class="auth-footer">
+                © StudyMate · Learn something new every day.
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='auth.js') }}">
+    </script>
+
+</body>
+</html>
